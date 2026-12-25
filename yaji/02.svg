@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="500" height="500" stroke-linecap="round" stroke-linejoin="round" role="img"><title>轻烟印</title>
+<circle cx="50" cy="50" r="48" stroke="#125B51" stroke-width="1" fill="#125B51"/>
+<circle cx="50" cy="50" r="44.5" stroke="#FFE2A3" stroke-width="1.4" fill="none"/>
+<circle cx="50" cy="50" r="41.5" stroke="#9CE2C4" stroke-width="0.6" fill="none"/>
+<path d="M46 86 L50 83 L54 86 L50 89 Z" stroke="#FFE2A3" stroke-width="0.8" fill="#FFE2A3"/>
+<path d="M26 57 L74 57 C74 78 26 78 26 57 Z M34 70 L32 77 M66 70 L68 77" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M25 57 C14 42 12 64 22 64 M75 57 C86 42 88 64 78 64" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M28 51 Q50 37 72 51 Z M31 62 Q50 72 69 62" stroke="#9CE2C4" stroke-width="1.7" fill="none"/>
+<path d="M37 42 L35 37 Q29 37 31 32 Q33 28 36 31 M37 42 L42 42 L45 38 L55 38 L56 42 L61 42 L61 37 L68 37 L65 30 L60 30 L59 27 L56 30 L40 30 Q34 30 37 42 Z" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M45 45 L48 50 M56 45 L53 50 M41 32 L43 35 M47 32 L49 35" stroke="#FFE2A3" stroke-width="1.4" fill="none"/>
+<path d="M44 25 C36 19 54 19 47 13 M53 25 C49 19 61 20 56 16" stroke="#9CE2C4" stroke-width="2.1" fill="none"/>
+</svg>

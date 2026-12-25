@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="500" height="500" stroke-linecap="round" stroke-linejoin="round" role="img"><title>月铃印</title>
+<circle cx="50" cy="50" r="48" stroke="#15615F" stroke-width="1" fill="#15615F"/>
+<circle cx="50" cy="50" r="44.5" stroke="#FFE2A3" stroke-width="1.4" fill="none"/>
+<circle cx="50" cy="50" r="41.5" stroke="#9CE2C4" stroke-width="0.6" fill="none"/>
+<path d="M46 86 L50 83 L54 86 L50 89 Z" stroke="#FFE2A3" stroke-width="0.8" fill="#FFE2A3"/>
+<path d="M22 41 Q27 17 52 17 Q38 22 37 35 Q49 46 72 26 Q65 49 39 44 L22 41 Z" stroke="#FFE2A3" stroke-width="1.9" fill="#9CE2C4"/>
+<path d="M28 43 L28 54 M50 45 L50 62 M72 34 L72 50" stroke="#FFE2A3" stroke-width="1.8" fill="none"/>
+<path d="M21 65 L24 56 Q28 51 32 56 L35 65 Z" stroke="#FFE2A3" stroke-width="2" fill="none"/>
+<circle cx="28" cy="68" r="1.5" stroke="#FFE2A3" stroke-width="1" fill="#FFE2A3"/>
+<path d="M43 73 L46 64 Q50 59 54 64 L57 73 Z" stroke="#FFE2A3" stroke-width="2" fill="none"/>
+<circle cx="50" cy="76" r="1.5" stroke="#FFE2A3" stroke-width="1" fill="#FFE2A3"/>
+<path d="M65 61 L68 52 Q72 47 76 52 L79 61 Z" stroke="#FFE2A3" stroke-width="2" fill="none"/>
+<circle cx="72" cy="64" r="1.5" stroke="#FFE2A3" stroke-width="1" fill="#FFE2A3"/>
+<path d="M16 55 Q12 59 15 64 M84 48 Q89 52 86 57 M62 68 Q69 68 75 66" stroke="#9CE2C4" stroke-width="1.9" fill="none"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="500" height="500" stroke-linecap="round" stroke-linejoin="round" role="img"><title>初雪印</title>
+<circle cx="50" cy="50" r="48" stroke="#214C68" stroke-width="1" fill="#214C68"/>
+<circle cx="50" cy="50" r="44.5" stroke="#FFE2A3" stroke-width="1.4" fill="none"/>
+<circle cx="50" cy="50" r="41.5" stroke="#9CE2C4" stroke-width="0.6" fill="none"/>
+<path d="M46 86 L50 83 L54 86 L50 89 Z" stroke="#FFE2A3" stroke-width="0.8" fill="#FFE2A3"/>
+<path d="M32 70 C3 47 23 17 50 17 C77 17 97 47 68 70 M30 70 L70 70 L74 77 L26 77 Z" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M31 45 Q45 44 50 34 Q55 44 69 45 L64 49 L36 49 Z M39 49 L39 62 M61 49 L61 62 M28 64 Q46 59 72 64" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M47 61 L47 54 L53 54 L53 61 M44 76 L56 76" stroke="#9CE2C4" stroke-width="2" fill="none"/>
+<circle cx="29" cy="36" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="39" cy="29" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="56" cy="26" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="64" cy="35" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="74" cy="47" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="29" cy="54" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+<circle cx="69" cy="57" r="1.55" stroke="#9CE2C4" stroke-width="1" fill="#9CE2C4"/>
+</svg>

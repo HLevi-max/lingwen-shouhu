@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061d1b">
+<title>五器雅集·唤醒令 ｜ 赣博寻珍 · AR 数字特展</title>
+<link rel="icon" href="yaji/crest.svg">
+<link rel="stylesheet" href="yaji/style.css">
+<link rel="preload" href="yaji/title.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="models.js"></script>
+<script defer src="vendor/aframe.min.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="craft.js"></script>
+<script defer src="yaji/ledger.js"></script>
+<script defer src="yaji/scene.js"></script>
+<script defer src="yaji/keepsake.js"></script>
+<script defer src="yaji/play.js"></script>
+</head>
+<body>
+<div class="mountains"></div><div id="fireflies" aria-hidden="true"></div>
+<div id="app">
+  <header>
+    <a id="back" href="index.html?item=02"><img src="mark.svg" alt="">返回展厅</a>
+    <div class="signature">赣博寻珍 · AR 数字特展</div>
+    <button id="progress" data-act="journal" aria-label="查看雅集印记与切换模式"><img src="yaji/crest.svg" alt=""><span>雅集印记 0／5</span></button>
+  </header>
+  <main id="play"></main>
+  <div id="toast" role="status" hidden></div>
+</div>
+<dialog id="sheet"><div id="inside"></div><button data-act="close" class="close" aria-label="关闭">×</button></dialog>
+<noscript>请允许 JavaScript 运行，才能打开五器雅集。</noscript>
+</body>
+</html>

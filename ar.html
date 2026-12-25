@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#162638">
+  <meta name="description" content="赣博寻珍 · 识卡、唤醒、探索、设计转译、集卡与合影。">
+  <title>赣博寻珍 · 灵纹守护战与 AR 识卡</title>
+  <script>if(new URLSearchParams(location.search).has('item'))location.replace('gallery.html'+location.search)</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/immersive.css">
+  <link rel="stylesheet" href="scan.css">
+  <link rel="stylesheet" href="src/spirit.css">
+  <script src="vendor/aframe.min.js"></script>
+  <script src="vendor/mindar-image-aframe.prod.js"></script>
+  <script src="craft.js"></script>
+  <script type="module" src="src/immersive.js"></script>
+</head>
+<body class="ar-page immersive-page">
+  <a-scene id="ar-scene" mindar-image="imageTargetSrc: assets/targets.mind; maxTrack: 1; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.001; filterBeta: 0.01; warmupTolerance: 5; missTolerance: 5;" color-space="sRGB" renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true; alpha: true; preserveDrawingBuffer: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" embedded>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity id="targets"></a-entity>
+  </a-scene>
+  <div class="gesture-layer" id="gesture-layer" role="group" aria-label="模型视角控制：方向键旋转，加号与减号缩放，0 键复位" tabindex="0" hidden></div>
+
+  <header class="immersive-header">
+    <div class="immersive-brand"><a id="to-hall" href="./gallery.html?item=02">返回展厅</a><span id="ar-header-product">等待识别</span></div>
+    <div class="immersive-status">
+      <button id="sp-open" class="sp-open" data-sp-open>精灵队伍</button>
+      <button id="collection-progress" type="button" aria-label="打开寻珍图鉴">已点亮 0／8</button>
+      <button id="global-sound" type="button" aria-pressed="true">声音 开</button>
+    </div>
+    <p id="flow-status">扫描识别</p>
+  </header>
+
+  <div class="scan-interface" id="scan-interface" hidden>
+    <div class="scan-corners" aria-hidden="true"></div>
+    <p id="scan-status" role="status">正在准备识别资源…</p>
+    <button id="retry-model" type="button" hidden>重试模型</button>
+  </div>
+
+  <section class="awakening-ui" id="awakening-ui" aria-label="文物唤醒仪式" hidden>
+    <div class="awakening-top">
+      <span class="awakening-stage" id="awakening-stage">01 · 扫描卡面</span>
+      <div class="awakening-controls">
+        <button id="awakening-sound" type="button" aria-pressed="false">声效 关</button>
+        <button id="awakening-skip" type="button">跳过</button>
+      </div>
+    </div>
+    <div class="awakening-progress" aria-hidden="true"><i id="awakening-progress-fill"></i></div>
+    <div class="awakening-final" id="awakening-final" hidden>
+      <p>ANCIENT MOTIFS · NEW FORMS</p>
+      <h2><span>古老纹样，</span><span>正在获得新的形态</span></h2>
+      <small>展品动画为艺术演绎，文创均为概念设计。</small>
+      <div class="awakening-final-actions">
+        <button class="awakening-start" id="awakening-start" type="button">开始探索 </button>
+        <button id="awakening-replay-final" type="button">重新播放</button>
+      </div>
+    </div>
+    <div class="awakening-footer"><span id="awakening-caption">光圈掠过卡面，云雷纹依次点亮</span><span>约 13 秒</span></div>
+  </section>
+  <audio id="awakening-audio" src="assets/audio/awakening-ambience.mp3" preload="auto"></audio>
+  <button class="awakening-replay" id="awakening-replay" type="button" hidden>↺ 重播仪式</button>
+  <button id="resonance-skip" type="button" hidden>跳过共鸣</button>
+
+  <div class="ar-result" id="ar-result" hidden>
+    <span id="result-kind">已识别</span><strong id="result-name"></strong><button id="result-link" type="button">继续探索</button>
+  </div>
+
+  <div class="ar-hotspots" id="ar-hotspots" aria-label="模型细节热点" hidden></div>
+  <button class="overall-view ar-overall-view" id="overall-view" data-reset-view type="button" hidden>↺ <span>返回整体视角</span></button>
+  <button class="exhibit-intro" id="exhibit-intro" type="button" hidden>2D 展品介绍</button>
+  <div class="gesture-hud" id="gesture-hud" hidden>
+    <p id="gesture-readout">拖动旋转 · 双指缩放</p>
+    <span id="gesture-announce" class="immersive-visually-hidden" aria-live="polite"></span>
+    <a href="yaji.html" hidden id="gameTransfer">玩唤醒令</a>
+    <button id="markerFlip" type="button" hidden>翻看另一面</button>
+    <button id="markerCraft" type="button" hidden></button>
+    <button id="gesture-reset" type="button" aria-label="复位模型角度与缩放">复位</button>
+  </div>
+  <section class="detail-panel ar-detail-panel" id="detail-panel" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="detail-title" hidden>
+    <header><div><span class="detail-source" id="detail-source"></span><h2 id="detail-title">细节导览</h2></div><button class="detail-close" id="detail-close" type="button" aria-label="关闭细节说明">×</button></header>
+    <div class="detail-choices" id="detail-choices" aria-label="切换当前产品的细节"></div>
+    <div class="detail-copy"><h3>造型细节</h3><p id="detail-knowledge"></p></div>
+    <div class="detail-copy"><h3>设计依据</h3><p id="detail-design"></p></div>
+    <footer><button class="detail-reset" data-reset-view type="button">返回整体视角</button><span>可继续点击其他热点</span></footer>
+  </section>
+
+  <nav class="immersive-bottom-nav" aria-label="AR 体验功能">
+    <button type="button" data-open-panel="explore-panel" data-flow="细节探索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4M11 8v6M8 11h6"></path></svg><span>探索</span></button>
+    <button type="button" data-open-panel="translation-panel" data-flow="设计转译"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"></path></svg><span>转译</span></button>
+    <button type="button" data-open-panel="collection-panel" data-flow="点亮图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="7"></rect><rect x="14" y="4" width="6" height="7"></rect><rect x="4" y="15" width="6" height="5"></rect><rect x="14" y="15" width="6" height="5"></rect></svg><span>图鉴</span></button>
+    <button type="button" data-open-panel="photo-panel" data-flow="AR 合影"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"></path><circle cx="12" cy="13" r="4"></circle></svg><span>合影</span></button>
+  </nav>
+
+  <section class="ar-permission immersive-permission" id="ar-permission">
+    <div class="permission-seal" aria-hidden="true">赣<br>博</div>
+    <p class="permission-kicker">江西省博物馆主题展 · 识卡模式</p>
+    <h1>扫描展品卡</h1>
+    <p class="permission-copy">将另一块屏幕或纸上的展品卡完整放入取景框，保持平稳。八张卡都可以识别。</p>
+    <div class="permission-card">
+      <img id="ar-card-preview" alt="可扫描的 AR 小卡正面示例">
+      <div><span>八款通用识别</span><strong id="ar-card-name">准备任一小卡</strong><small>相机只用于当前识卡，不会上传画面。</small></div>
+    </div>
+    <button class="primary-action ar-start" id="start-ar" type="button"><span>允许相机并开始识别<small>识别后可旋转、放大和合影</small></span></button>
+    <button class="sp-invite" type="button" data-sp-open><img src="assets/spirits/huyan.svg" alt=""><span>灵纹守护战<small>精灵养成 · 回合对战</small></span><span aria-hidden="true">›</span></button>
+    <a class="joinGame" href="yaji.html">玩《五器雅集·唤醒令》</a>
+    <button id="permission-collection" type="button" class="permission-secondary">先查看寻珍图鉴</button><a class="home-link" href="gallery.html">返回数字展厅</a>
+    <p class="ar-error" id="ar-error" role="alert" hidden></p>
+  </section>
+
+  <section class="immersive-panel drawer-panel" id="explore-panel" role="dialog" aria-modal="true" aria-labelledby="explore-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>STEP 03</span><h2 id="explore-title">细节探索</h2></div><button type="button" data-close-panel aria-label="关闭探索面板">×</button></header>
+      <p>点模型旁的金色光圈，近看伏鸟、重檐或神人的双角。选中双面神人时，点「翻看另一面」就能转过半圈。识别文创后，还可以提起炉盖、开关夜灯、拨动风铃、收放折扇和转动发条。拖动旋转，双指缩放，点“复位”返回整体。</p>
+      <div class="panel-actions">
+        <button id="resume-explore" class="panel-primary" type="button">返回场景，点击热点</button>
+        <button id="open-narration" type="button">青铜虎讲解与字幕</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="immersive-panel narration-panel" id="narration-panel" role="dialog" aria-modal="true" aria-labelledby="narration-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>LOCAL AUDIO · 15 S</span><h2 id="narration-title">听见虎鸟和鸣</h2></div><button id="narration-close" type="button" data-close-panel aria-label="关闭语音字幕">×</button></header>
+      <div class="narration-scroll">
+        <div class="narration-player">
+          <audio id="narration-audio" preload="metadata"></audio>
+          <div class="narration-controls">
+            <button id="narration-play" class="narration-button narration-play" type="button"><span class="narration-play-label">播放</span></button>
+            <button id="narration-pause" class="narration-button" type="button">暂停</button>
+            <button id="narration-replay" class="narration-button" type="button">重播</button>
+            <div class="narration-time"><span id="narration-current">00:00</span><span>/</span><span id="narration-duration">00:15</span></div>
+          </div>
+          <progress id="narration-progress" max="15.458" value="0"></progress>
+          <p id="narration-status" class="narration-status">正在准备本地音频…</p>
+        </div>
+        <div class="narration-subtitles">
+          <article class="narration-line"><span class="narration-line-number">01</span><div><h3>文物背景</h3><p></p></div></article>
+          <article class="narration-line"><span class="narration-line-number">02</span><div><h3>文物背景</h3><p></p></div></article>
+        </div>
+        <button class="sp-open" data-sp-open>精灵队伍</button>
+        <p class="narration-note">关闭面板后仍可继续听讲解。静音时也可阅读字幕。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="immersive-panel drawer-panel translation-panel" id="translation-panel" role="dialog" aria-modal="true" aria-labelledby="translation-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>STEP 04</span><h2 id="translation-title">设计转译时间轴</h2></div><button type="button" data-close-panel aria-label="关闭设计转译">×</button></header>
+      <p id="translation-description">拖动时间轴，在当前模型上比较器形、轮廓、灵感图与立体细节。</p>
+      <label class="translation-slider-label" for="translation-range"><strong id="translation-stage-title">完整器形</strong><span id="translation-value">0%</span></label>
+      <input id="translation-range" type="range" min="0" max="3" step="0.01" value="0">
+      <div class="translation-steps" aria-label="直接选择转译阶段">
+        <button type="button" data-translation-step="0" aria-pressed="true">完整器形</button>
+        <button type="button" data-translation-step="1" aria-pressed="false">轮廓提取</button>
+        <button type="button" data-translation-step="2" aria-pressed="false">灵感来源</button>
+        <button type="button" data-translation-step="3" aria-pressed="false">立体细节</button>
+      </div>
+      <button class="sp-open" data-sp-open>查看精灵队伍</button>
+      <p class="panel-footnote">线稿和扁平化属于设计演绎；关闭后恢复此前的模型角度与透明度。</p>
+    </div>
+  </section>
+
+  <section class="immersive-panel drawer-panel collection-panel" id="collection-panel" role="dialog" aria-modal="true" aria-labelledby="collection-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>STEP 05 · LOCAL COLLECTION</span><h2 id="collection-title">寻珍图鉴 <small id="collection-count">0／8</small></h2></div><button type="button" data-close-panel aria-label="关闭寻珍图鉴">×</button></header>
+      <p>看看青铜虎、瓷谷仓和双面神人，再找齐五件文创。每识别一张卡，就点亮一件展品。进度保存在当前浏览器。</p>
+      <button class="sp-open" data-sp-open>精灵队伍 · 灵纹守护战</button>
+      <div id="collection-hero" class="collection-hero"></div>
+      <div id="collection-hero-07" class="collection-hero"></div>
+      <div id="collection-hero-08" class="collection-hero"></div>
+      <div id="collection-grid" class="collection-grid"></div>
+      <p class="panel-footnote" id="collection-hint">继续扫描其他小卡，集齐三件展品与五款文创后触发八件共鸣与完成证书。</p>
+      <p class="panel-footnote" id="previous-collection" hidden></p>
+      <button id="collection-certificate" class="panel-primary" type="button" hidden>查看本机证书</button>
+    </div>
+  </section>
+
+  <section class="immersive-panel drawer-panel exhibit-panel" id="exhibit-panel" role="dialog" aria-modal="true" aria-labelledby="exhibit-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>EXHIBIT · 2D</span><h2 id="exhibit-title">伏鸟双尾青铜虎</h2></div><button type="button" data-close-panel aria-label="关闭 2D 展品介绍">×</button></header>
+      <figure class="exhibit-figure">
+        <img id="exhibit-image" src="assets/awakening/flat-tiger-bird.webp" alt="伏鸟双尾青铜虎的扁平图形：虎背伏鸟、卷曲双尾与云雷纹">
+        <div class="exhibit-points" id="exhibit-points" role="group" aria-label="在图形上选择展品细节"></div>
+      </figure>
+      <p class="exhibit-meta" id="exhibit-meta">江西省博物馆藏 · 商代青铜器</p>
+      <p class="exhibit-summary" id="exhibit-summary">背上的小鸟与卷曲双尾，形成鲜明的轮廓。</p>
+      <div class="exhibit-details" id="exhibit-details"></div>
+      <p class="panel-footnote" id="exhibit-note"></p>
+    </div>
+  </section>
+
+  <section class="immersive-panel photo-panel" id="photo-panel" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
+    <div class="panel-backdrop photo-clear-backdrop" data-close-panel></div>
+    <div class="photo-controls">
+      <header><div><span>STEP 06</span><h2 id="photo-title">与文物同框</h2></div><button type="button" data-close-panel aria-label="关闭合影">×</button></header>
+      <p>调整手机，让模型与小卡完整入镜。纪念卡只合成相机画面和 3D 内容，不采集界面按钮。</p>
+      <button id="capture-photo" class="panel-primary" type="button">拍摄并生成纪念卡</button>
+      <p id="photo-status" role="status">相机与模型保持运行，拍摄后可在本页预览。</p>
+    </div>
+  </section>
+
+  <section class="immersive-panel photo-preview-panel" id="photo-preview-panel" role="dialog" aria-modal="true" aria-labelledby="photo-preview-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>LOCAL KEEPSAKE</span><h2 id="photo-preview-title">我的 AR 纪念卡</h2></div><button type="button" data-close-panel aria-label="关闭合影预览">×</button></header>
+      <img id="photo-preview-image" alt="由当前 AR 场景生成的纪念卡预览">
+      <p id="share-status" role="status">图片仅在本机生成，可保存或调用系统分享。</p>
+      <div class="photo-preview-actions">
+        <button id="retake-photo" type="button">重新拍摄</button>
+        <button id="save-photo" type="button">保存图片</button>
+        <button id="share-photo" class="panel-primary" type="button">系统分享</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="immersive-panel certificate-panel" id="certificate-panel" role="dialog" aria-modal="true" aria-labelledby="certificate-title" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-surface">
+      <header><div><span>COLLECTION COMPLETE</span><h2 id="certificate-title">八件共鸣 · 收集完成</h2></div><button type="button" data-close-panel aria-label="关闭完成证书">×</button></header>
+      <div class="certificate-mark" aria-hidden="true">8</div>
+      <h3>赣博寻珍图鉴证书</h3>
+      <p>你已点亮青铜虎、瓷谷仓、双面神人与五件文创。</p>
+      <p id="certificate-id">本机证书编号</p>
+      <div class="certificate-actions"><button type="button" data-close-panel>继续探索</button><button id="certificate-photo" class="panel-primary" type="button">前往 AR 合影</button></div>
+    </div>
+  </section>
+
+  <button id="sp-tuck" class="sp-open" type="button" hidden>收起精灵</button>
+  <section class="immersive-panel sp" id="spirit-panel" role="dialog" aria-modal="true" aria-label="灵纹守护战" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="sp-sheet">
+      <div class="sp-header"><div><small>赣博寻珍　/　灵纹雅集</small><h2>灵纹守护战</h2></div><div id="sp-total"></div><button data-close-panel aria-label="关闭精灵队伍">×</button></div>
+      <div id="sp-tabs" role="group" aria-label="精灵功能"></div>
+      <div id="sp-content" class="sp-scroll"></div>
+    </div>
+  </section>
+  <section class="immersive-panel sp" id="combat-panel" role="dialog" aria-modal="true" aria-label="守护战场" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="sp-sheet"><div class="sp-scroll" id="sp-battle"></div></div>
+  </section>
+  <section class="immersive-panel sp" id="spirit-dialog" role="dialog" aria-modal="true" aria-label="操作确认" hidden>
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="sp-sheet" id="sp-dialog"></div>
+  </section>
+  <div id="immersive-toast" class="immersive-toast" role="status" hidden></div>
+  <div id="immersive-error" class="immersive-error" role="alert" hidden>
+    <p id="error-message"></p>
+    <div><button id="error-retry" type="button">重试</button><button id="error-dismiss" type="button">关闭</button></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ganbo-spirits-ar",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-immersive.mjs",
+    "test:dist": "node scripts/test-immersive.mjs --root=dist",
+    "test:unit": "node --test scripts/spirit-unit.test.mjs",
+    "test:spirits": "node scripts/test-spirits.mjs",
+    "test:regressions": "node scripts/test-regressions.mjs",
+    "test:hotspots": "node scripts/test-hotspots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

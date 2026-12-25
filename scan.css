@@ -1,0 +1,19 @@
+:root{--primitive-navy:#071914;--primitive-cream:#eed5a0;--primitive-bronze:#dab779;--semantic-scene:#091913;--semantic-accent:#d8b479;--semantic-accent-soft:#ffdfa7;--semantic-line:#c7a7727a;--component-panel:#0c231fee;--semantic-text:#fff1d6}
+.immersive-permission{background:linear-gradient(90deg,#03120ff7,#041512b0 64%,#04151288),url("landscape.png") 64% center/cover no-repeat;align-items:flex-start}
+.immersive-permission h1{font-family:SimSun,"Songti SC",serif;letter-spacing:.09em}
+.immersive-permission .permission-card,.immersive-page button,.immersive-status button{border-radius:7px}
+.immersive-permission .permission-copy,.immersive-permission .permission-card small{font-size:15px}
+.permission-kicker{font-size:14px}
+.home-link,#to-hall{color:var(--primitive-cream);font-size:16px;line-height:2.6;text-decoration:underline;text-underline-offset:4px}
+.immersive-permission .home-link{display:block;position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:24px}
+#to-hall{pointer-events:auto}
+@media(max-height:680px){.immersive-permission{justify-content:flex-start}.permission-seal{width:43px;height:50px;top:16px}}
+
+
+.joinGame,#gameTransfer{pointer-events:auto;color:#ffdd9a;border:1px solid #deb6767a;background:#0c2a22e8;display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:15px}
+.joinGame{margin-top:10px}
+#gameTransfer[hidden]{display:none}
+.gesture-hud:has(#gameTransfer:not([hidden])){flex-wrap:wrap;justify-content:center}
+
+.immersive-page:has(#ar-result:not([hidden])) .scan-corners{visibility:hidden}
+.immersive-page:has(#translation-panel:not([hidden])) #exhibit-intro{visibility:hidden}

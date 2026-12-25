@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="500" height="500" stroke-linecap="round" stroke-linejoin="round" role="img"><title>灯影印</title>
+<circle cx="50" cy="50" r="48" stroke="#9A462A" stroke-width="1" fill="#9A462A"/>
+<circle cx="50" cy="50" r="44.5" stroke="#FFE2A3" stroke-width="1.4" fill="none"/>
+<circle cx="50" cy="50" r="41.5" stroke="#FFC165" stroke-width="0.6" fill="none"/>
+<path d="M46 86 L50 83 L54 86 L50 89 Z" stroke="#FFE2A3" stroke-width="0.8" fill="#FFE2A3"/>
+<path d="M20 40 Q41 38 50 23 Q59 38 80 40 L72 46 L28 46 Z M50 23 L50 17" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M29 46 L29 71 M71 46 L71 71 M24 72 L76 72 M33 78 L67 78" stroke="#FFE2A3" stroke-width="2.3" fill="none"/>
+<path d="M35 39 L65 39 M43 38 L49 28 M57 38 L51 28" stroke="#FFC165" stroke-width="1.7" fill="none"/>
+<circle cx="50" cy="58.5" r="10" stroke="#FFE2A3" stroke-width="1.9" fill="#FFC165"/>
+<path d="M40 58 L60 58 M50 49 L50 68" stroke="#9A462A" stroke-width="1.8" fill="none"/>
+<path d="M21 48 L21 54 M79 48 L79 54 M17 60 L23 60 M77 60 L83 60 M19 69 L23 65 M77 65 L81 69" stroke="#FFC165" stroke-width="1.9" fill="none"/>
+</svg>

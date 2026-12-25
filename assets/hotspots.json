@@ -1,0 +1,698 @@
+{
+  "version": 3,
+  "coordinateSpace": "模型局部坐标，Y 轴向上",
+  "products": {
+    "01": [
+      {
+        "id": "bird",
+        "label": "背鸟",
+        "position": [
+          0.32473433017730713,
+          2.4305100440979004,
+          0.0905611589550972
+        ],
+        "nodePrefixes": [
+          "StoneTiger_main"
+        ],
+        "labelSide": "right",
+        "knowledge": "看虎背中间，小鸟的头只比背脊高出一点。把视角降下来，便能沿着虎背找到它尖尖的喙。",
+        "design": "香炉盖钮保留了虎背上整只小鸟。风铃则把小鸟单独取出，让它立在月环顶端。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "20deg 62deg 52%",
+          "cameraTarget": "0.325m 2.36m 0.09m",
+          "arRotation": [
+            12,
+            -20,
+            0
+          ],
+          "zoom": 1.48,
+          "focusPoint": [
+            0,
+            0.52,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "tails",
+        "label": "双尾",
+        "position": [
+          -2.2551348209381104,
+          0.8676512837409973,
+          0.6069597005844116
+        ],
+        "nodePrefixes": [
+          "StoneTiger_main"
+        ],
+        "labelSide": "left",
+        "knowledge": "从后方看，虎尾分为两股，各自在末端向内弯卷。绕到正侧面，两道尾巴又几乎叠在一起。",
+        "design": "香炉双耳借用了卷尾的弧线。转到侧面，能看清两根金线怎样升起、内卷，落在炉肩上。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "-38deg 72deg 56%",
+          "cameraTarget": "-2.20m 0.87m 0.45m",
+          "arRotation": [
+            4,
+            32,
+            -6
+          ],
+          "zoom": 1.38,
+          "focusPoint": [
+            0,
+            0.5,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "leiwen",
+        "label": "云雷纹",
+        "position": [
+          -0.2416556477546692,
+          1.5241315364837646,
+          0.7141703963279724
+        ],
+        "nodePrefixes": [
+          "StoneTiger_main"
+        ],
+        "labelSide": "right",
+        "knowledge": "沿着虎身看，方折的线条一圈圈向内收紧。系列文创从中提炼出反复回旋的方形纹样。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "0deg 82deg 52%",
+          "cameraTarget": "-0.24m 1.52m 0.50m",
+          "arRotation": [
+            0,
+            0,
+            0
+          ],
+          "zoom": 1.48,
+          "focusPoint": [
+            0,
+            0.5,
+            0.18
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "07": [
+      {
+        "id": "pavilion",
+        "label": "重檐楼阁",
+        "position": [
+          0,
+          0.83,
+          0.16
+        ],
+        "nodePrefixes": [
+          ""
+        ],
+        "labelSide": "right",
+        "knowledge": "屋檐上下叠出两层，檐角微微向上翘。缩小的瓷楼，保留了木构建筑的屋顶和柱廊。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "8deg 64deg 54%",
+          "cameraTarget": "0m 0.86m 0.14m",
+          "arRotation": [
+            6,
+            -12,
+            0
+          ],
+          "zoom": 1.42,
+          "focusPoint": [
+            0,
+            0.45,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "redglaze",
+        "label": "釉里红",
+        "position": [
+          0,
+          0.36,
+          0.224
+        ],
+        "nodePrefixes": [
+          ""
+        ],
+        "labelSide": "left",
+        "knowledge": "这件谷仓把青花与釉里红用在同一件瓷器上。沿着柱子和墙面看，可以辨出不同深浅的红色。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "-26deg 70deg 56%",
+          "cameraTarget": "0m 0.40m 0.22m",
+          "arRotation": [
+            0,
+            -24,
+            0
+          ],
+          "zoom": 1.46,
+          "focusPoint": [
+            0,
+            0.45,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "figures",
+        "label": "上层人物",
+        "position": [
+          0,
+          0.69,
+          -0.228
+        ],
+        "nodePrefixes": [
+          ""
+        ],
+        "labelSide": "right",
+        "knowledge": "楼阁上层像一座小戏台。柱间有乐俑和舞俑，在方寸之间留下元代演出的身影。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "172deg 66deg 54%",
+          "cameraTarget": "0m 0.72m -0.22m",
+          "arRotation": [
+            4,
+            178,
+            0
+          ],
+          "zoom": 1.5,
+          "focusPoint": [
+            0,
+            0.45,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "inscription",
+        "label": "题记",
+        "position": [
+          0,
+          0.32,
+          -0.228
+        ],
+        "nodePrefixes": [
+          ""
+        ],
+        "labelSide": "left",
+        "knowledge": "白色面板上的文字按列竖排，记下了墓主人凌氏的生平与家世。这些文字也为谷仓的年代提供了线索。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "188deg 72deg 54%",
+          "cameraTarget": "0m 0.34m -0.22m",
+          "arRotation": [
+            0,
+            182,
+            0
+          ],
+          "zoom": 1.5,
+          "focusPoint": [
+            0,
+            0.45,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "base",
+        "label": "基座栏板",
+        "position": [
+          0,
+          0.09,
+          0.21
+        ],
+        "nodePrefixes": [
+          ""
+        ],
+        "labelSide": "right",
+        "knowledge": "看最下方的台基，栏板连续环绕，托起檐下的柱列。从低处斜看，能看清栏板与楼阁的前后距离。",
+        "design": "模型以轮廓和色彩提示观察位置，细节经过简化。可切换角度，与整体造型对照欣赏。 细节为艺术演绎。",
+        "sourceStatus": "basic",
+        "view": {
+          "cameraOrbit": "0deg 80deg 58%",
+          "cameraTarget": "0m 0.10m 0.20m",
+          "arRotation": [
+            0,
+            0,
+            0
+          ],
+          "zoom": 1.44,
+          "focusPoint": [
+            0,
+            0.45,
+            0.16
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "08": [
+      {
+        "id": "mask-horns",
+        "label": "外卷双角",
+        "position": [
+          0.238,
+          0.912,
+          0.021
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "从额头向上看，两角在顶端向外翻折。沿着角上的细线走，可以找到一个个方折的小回环。",
+        "design": "转动模型，对照两面或侧影。展品图版由同一展示模型渲染。",
+        "sourceStatus": "basic",
+        "view": {
+          "arRotation": [
+            3,
+            -9,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "mask-eyes",
+        "label": "突出圆目",
+        "position": [
+          -0.104,
+          0.512,
+          0.126
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "换到斜侧面，看看圆目从眉弓下方探出多远。顺着眼缘往里看，中央留着一个孔。",
+        "design": "转动模型，对照两面或侧影。展品图版由同一展示模型渲染。",
+        "sourceStatus": "basic",
+        "view": {
+          "arRotation": [
+            6,
+            39,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "mask-faces",
+        "label": "双面相背",
+        "position": [
+          0.235,
+          0.436,
+          -0.022
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "看中间这只窄窄的耳朵。它两侧各有一张脸，鼻尖和圆目分别向前、向后伸出。",
+        "design": "转动模型，对照两面或侧影。展品图版由同一展示模型渲染。",
+        "sourceStatus": "basic",
+        "view": {
+          "arRotation": [
+            1,
+            -88,
+            0
+          ],
+          "zoom": 1.2640000000000002,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "mask-teeth",
+        "label": "口中方齿",
+        "position": [
+          -0.005,
+          0.25,
+          -0.093
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "绕到另一面，嘴角之间露出两排方齿。试着数一数，再翻面看一眼两边的排列。",
+        "design": "转动模型，对照两面或侧影。展品图版由同一展示模型渲染。",
+        "sourceStatus": "basic",
+        "view": {
+          "arRotation": [
+            -2,
+            -187,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "02": [
+      {
+        "id": "object-02-0",
+        "label": "虎形盖钮",
+        "position": [
+          0.09,
+          1.606,
+          0.124
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "轻抬视线，虎背上还能找到一只极小的鸟。钮的形体从青铜虎展品提取，表面改为金色。",
+        "design": "转到虎的身后，对照文物上两道向内回卷的长尾和香炉上的双耳。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            11,
+            -36,
+            0
+          ],
+          "zoom": 1.816,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-02-1",
+        "label": "卷尾双耳",
+        "position": [
+          1.11,
+          1.046,
+          0.153
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "从侧面看，两股金线沿炉肩升起，再向内收拢。把手的弧度来自青铜虎卷起的双尾。",
+        "design": "转到虎的身后，对照文物上两道向内回卷的长尾和香炉上的双耳。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            20,
+            -18,
+            0
+          ],
+          "zoom": 1.832,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-02-2",
+        "label": "回旋炉盖",
+        "position": [
+          0.116,
+          1.171,
+          0.574
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "镂空盖上，十八组叶片从中心旋向外缘。叶片之间留下细长的出烟口。",
+        "design": "转到虎的身后，对照文物上两道向内回卷的长尾和香炉上的双耳。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            44,
+            5,
+            0
+          ],
+          "zoom": 1.7760000000000002,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "03": [
+      {
+        "id": "object-03-0",
+        "label": "檐角垂铃",
+        "position": [
+          0.897,
+          1.34,
+          0.897
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "小铃悬在檐角，灯亮时，铃口会勾出一圈金边。",
+        "design": "对照瓷谷仓上下两层屋顶的宽度，找一找小灯上保留下来的那道檐线。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            2,
+            -46,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-03-1",
+        "label": "月窗",
+        "position": [
+          0,
+          0.87,
+          0.56
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "灯壁中央的圆窗用两圈细金线收边，窗心只留下一对相向生长的枝叶。",
+        "design": "对照瓷谷仓上下两层屋顶的宽度，找一找小灯上保留下来的那道檐线。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            2,
+            -2,
+            0
+          ],
+          "zoom": 1.7760000000000002,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "04": [
+      {
+        "id": "object-04-0",
+        "label": "环顶伏鸟",
+        "position": [
+          0.105,
+          2.743,
+          0.067
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "小鸟微微仰首，尾羽顺着月环弯下。侧面的三道细金线勾出翅膀。",
+        "design": "回看青铜虎背上小鸟与虎身的比例，再看看风铃怎样把这只小鸟变成主角。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            10,
+            -25,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-04-1",
+        "label": "三枚垂铃",
+        "position": [
+          0,
+          0.92,
+          0.135
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "悬线长短不一，拨动后摆动的节奏也各有不同。",
+        "design": "回看青铜虎背上小鸟与虎身的比例，再看看风铃怎样把这只小鸟变成主角。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            7,
+            9,
+            0
+          ],
+          "zoom": 1.6,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "05": [
+      {
+        "id": "object-05-0",
+        "label": "山间亭阁",
+        "position": [
+          0.703,
+          1.366,
+          0.01
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "沿着右半幅的山脊向上看，金线勾出一座小亭。",
+        "design": "从扇面的小亭回到谷仓，再看瓷楼上的檐角怎样向上抬起。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            3,
+            -5,
+            0
+          ],
+          "zoom": 1.616,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-05-1",
+        "label": "穿钉流苏",
+        "position": [
+          0,
+          0.348,
+          0.154
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "深色扇骨在一枚穿钉处交会。流苏从轴下垂落，扇骨绕轴转动。",
+        "design": "从扇面的小亭回到谷仓，再看瓷楼上的檐角怎样向上抬起。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            7,
+            17,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ],
+    "06": [
+      {
+        "id": "object-06-0",
+        "label": "雪中小楼",
+        "position": [
+          0,
+          1.285,
+          0.27
+        ],
+        "nodePrefixes": [],
+        "labelSide": "right",
+        "knowledge": "深蓝屋顶、暖色窗格和檐上的金线，把原本繁复的楼阁压缩成三种颜色。",
+        "design": "看看真实谷仓模型上层的戏台。窗里的暖光和松林雪景是这件设计新添的想象。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            9,
+            -29,
+            0
+          ],
+          "zoom": 1.4800000000000002,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      },
+      {
+        "id": "object-06-1",
+        "label": "金色发条",
+        "position": [
+          1.025,
+          0.225,
+          0.017
+        ],
+        "nodePrefixes": [],
+        "labelSide": "left",
+        "knowledge": "两圈金环在侧面相接，形状像一只小小的蝴蝶。",
+        "design": "看看真实谷仓模型上层的戏台。窗里的暖光和松林雪景是这件设计新添的想象。",
+        "sourceStatus": "design-note",
+        "view": {
+          "arRotation": [
+            17,
+            -18,
+            0
+          ],
+          "zoom": 1.85,
+          "focusPoint": [
+            0,
+            0.46,
+            0.12
+          ]
+        },
+        "highlightMode": "halo"
+      }
+    ]
+  }
+}
